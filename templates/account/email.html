@@ -1,0 +1,54 @@
+{% extends "public/base.html" %}
+{% load allauth account %}
+{% block title %}Email sozlamalari | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Hisob sozlamalari</p>
+    <h1>Email manzillari</h1>
+    <p>Email manzilingizni tanlang yoki hisobingizga yangi manzil qo‘shing.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container auth-container">
+    {% if emailaddresses %}
+      <form class="contact-form auth-form" method="post" action="{% url 'account_email' %}">
+        {% csrf_token %}
+        {% for radio in emailaddress_radios %}
+          <div class="form-field">
+            <label for="{{ radio.id }}">
+              <input id="{{ radio.id }}" type="radio" name="email" value="{{ radio.emailaddress.email }}" {% if radio.checked %}checked{% endif %}>
+              {{ radio.emailaddress.email }}
+              {% if radio.emailaddress.primary %}<span>Asosiy</span>{% endif %}
+              {% if radio.emailaddress.verified %}<span>Tasdiqlangan</span>{% else %}<span>Tasdiqlanmagan</span>{% endif %}
+            </label>
+          </div>
+        {% endfor %}
+        {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="hero-actions">
+          <button class="button button-outline" type="submit" name="action_primary">Asosiy qilish</button>
+          <button class="button button-outline" type="submit" name="action_send">Tasdiqlashni qayta yuborish</button>
+          <button class="button" type="submit" name="action_remove">Tanlangan manzilni o‘chirish</button>
+        </div>
+      </form>
+    {% else %}
+      <div class="contact-form auth-form"><p>Hisobingizga hali email manzili qo‘shilmagan.</p></div>
+    {% endif %}
+
+    {% if can_add_email %}
+      <form class="contact-form auth-form" method="post" action="{% url 'account_email' %}">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+        <button class="button button-full" type="submit" name="action_add">Email qo‘shish</button>
+      </form>
+    {% endif %}
+    <div class="auth-links"><a href="{% url 'accounts:profile' %}">Profilga qaytish</a></div>
+  </div>
+</section>
+{% endblock %}

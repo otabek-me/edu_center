@@ -1,0 +1,12 @@
+{% extends "public/base.html" %}
+{% block title %}Ko‘p so‘raladigan savollar | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Yordam</p><h1>Ko‘p so‘raladigan <span class="text-gradient">savollar</span></h1><p>Kurslar va o‘quv jarayoni bo‘yicha qisqa javoblar.</p></div></section>
+<section class="section"><div class="container faq-list">
+  <details><summary>Kursga qanday yozilaman?</summary><p>Kurslar sahifasidan yo‘nalishni tanlang va maslahat so‘rovi formasini yuboring. Jamoamiz siz bilan bog‘lanadi.</p></details>
+  <details><summary>Ro‘yxatdan o‘tish uchun nimalar kerak?</summary><p>Email va telefon raqamingiz orqali ro‘yxatdan o‘ting. Arizangiz markaz tomonidan ko‘rib chiqiladi.</p></details>
+  <details><summary>Arizam holatini qayerdan ko‘raman?</summary><p>Tizimga kirgandan so‘ng o‘quvchi kabinetida ariza holati va biriktirilgan kurslaringizni ko‘rishingiz mumkin.</p></details>
+  <details><summary>Kurs narxi va jadvalini qayerdan bilaman?</summary><p>Kurs tafsilotlaridagi narx bilan tanishing. Guruhlar va dars jadvali bo‘yicha maslahat so‘rovi yuboring.</p></details>
+  <div class="contact-callout"><p>Javob topmadingizmi?</p><a class="text-link" href="{% url 'public:contact' %}">Bizga yozing →</a></div>
+</div></section>
+{% endblock %}

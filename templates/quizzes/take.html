@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'accounts.css' %}">
+  <title>{{ quiz.title }} | EduCenter</title>
+</head>
+<body>
+  <main id="quiz-app" data-quiz-id="{{ quiz.pk }}"{% if competition %} data-competition-id="{{ competition.pk }}" data-competition-title="{{ competition.title }}" data-competition-description="{{ competition.description }}"{% endif %}>
+    <p class="eyebrow"><a href="{% if competition %}{% url 'competitions:detail' competition.slug %}{% else %}{% url 'students:dashboard' %}{% endif %}">{% if competition %}Musobaqa{% else %}O‘quvchi kabineti{% endif %}</a> · Test</p>
+    <h1 id="quiz-title">{% if competition %}{{ competition.title }}{% else %}{{ quiz.title }}{% endif %}</h1>
+    <p id="quiz-description">{% if competition %}{{ competition.description }}{% else %}{{ quiz.description }}{% endif %}</p>
+    <p id="quiz-message" role="status" aria-live="polite"></p>
+    <p id="quiz-timer" hidden></p>
+    <div id="quiz-questions"></div>
+    <button id="quiz-start" type="button" disabled>Testni boshlash</button>
+    <button id="quiz-submit" type="button" hidden>Testni yakunlash</button>
+    <section id="quiz-result" aria-live="polite" hidden></section>
+    <form hidden>{% csrf_token %}</form>
+  </main>
+  <script src="{% static 'quiz.js' %}" defer></script>
+</body>
+</html>

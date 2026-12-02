@@ -1,0 +1,88 @@
+{% load static %}
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Boshqaruv | EduCenter{% endblock %}</title>
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="auth-shell">
+  <aside class="admin-sidebar" id="admin-sidebar" aria-label="Asosiy boshqaruv menyusi">
+    <a class="admin-brand" href="{% url 'dashboard:home' %}">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span>Edu<span class="brand-accent">Center</span></span>
+    </a>
+    <nav class="admin-nav">
+      <a href="{% url 'dashboard:home' %}" class="{% if request.resolver_match.url_name == 'home' or request.resolver_match.app_name == 'dashboard' %}active{% endif %}">
+        <span aria-hidden="true">P</span><strong>Boshqaruv paneli</strong>
+      </a>
+      {% if request.user.role == "student" %}
+        <a href="{% url 'students:dashboard' %}" class="{% if request.resolver_match.app_name == 'students' %}active{% endif %}">
+          <span aria-hidden="true">O</span><strong>O‘quv kabineti</strong>
+        </a>
+      {% endif %}
+      {% if request.user.role != "student" %}
+        {% if request.user.is_superuser %}
+        <a href="{% url 'panel:admins' %}">
+          <span aria-hidden="true">U</span><strong>Foydalanuvchilar</strong>
+        </a>
+        {% endif %}
+        <a href="{% url 'panel:students' %}">
+          <span aria-hidden="true">S</span><strong>O‘quvchilar</strong>
+        </a>
+        <a href="{% url 'panel:courses' %}">
+          <span aria-hidden="true">K</span><strong>Kurslar</strong>
+        </a>
+        <a href="{% url 'panel:groups' %}">
+          <span aria-hidden="true">G</span><strong>Guruhlar</strong>
+        </a>
+        <a href="{% url 'panel:teachers' %}">
+          <span aria-hidden="true">O</span><strong>O‘qituvchilar</strong>
+        </a>
+        <a href="{% url 'panel:audit' %}">
+          <span aria-hidden="true">A</span><strong>Audit</strong>
+        </a>
+      {% endif %}
+      <a href="{% url 'competitions:list' %}">
+        <span aria-hidden="true">M</span><strong>Musobaqalar</strong>
+      </a>
+      <a href="{% url 'notifications:inbox' %}" class="{% if request.resolver_match.app_name == 'notifications' %}active{% endif %}">
+        <span aria-hidden="true">B</span><strong>Bildirishnomalar</strong>
+      </a>
+      <a href="{% url 'accounts:profile' %}" class="{% if request.resolver_match.app_name == 'accounts' %}active{% endif %}">
+        <span aria-hidden="true">H</span><strong>Profil</strong>
+      </a>
+    </nav>
+    <div class="admin-sidebar-user">
+      <span class="admin-avatar" aria-hidden="true">{{ request.user.full_name|default:request.user.email|slice:":1"|upper }}</span>
+      <div><strong>{{ request.user.full_name|default:request.user.email }}</strong><small>{{ request.user.get_role_display }}</small></div>
+    </div>
+  </aside>
+
+  <div class="admin-workspace">
+    <header class="admin-topbar">
+      <button class="admin-menu-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar">Menyu</button>
+      <a class="admin-topbar-profile" href="{% url 'accounts:profile' %}">
+        <span class="admin-avatar admin-avatar-small" aria-hidden="true">{{ request.user.full_name|default:request.user.email|slice:":1"|upper }}</span>
+        <span>{{ request.user.full_name|default:request.user.email }}</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Rang mavzusini almashtirish">◐</button>
+      <form method="post" action="{% url 'account_logout' %}">
+        {% csrf_token %}
+        <button class="admin-logout" type="submit">Chiqish</button>
+      </form>
+    </header>
+    <main class="admin-main">
+      {% if messages %}
+        <div class="admin-messages" aria-live="polite">
+          {% for message in messages %}<p class="message message-{{ message.tags }}">{{ message }}</p>{% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{% static 'site.js' %}" defer></script>
+</body>
+</html>

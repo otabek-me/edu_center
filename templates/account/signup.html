@@ -1,0 +1,40 @@
+{% extends "public/base.html" %}
+{% load allauth account %}
+{% block title %}Hisob yaratish | EduCenter{% endblock %}
+{% block meta_description %}EduCenter o‘quvchi hisobini yarating.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Yangi imkoniyatlar</p>
+    <h1>Hisob <span class="text-gradient">yarating</span></h1>
+    <p>O‘quvchi sifatida ro‘yxatdan o‘ting. Arizangiz tasdiqlangach, kurslaringiz kabinetingizda ko‘rinadi.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container auth-container">
+    <form class="contact-form auth-form" method="post" action="{% url 'account_signup' %}" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        <div class="form-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span aria-hidden="true">*</span>{% endif %}</label>
+          {{ field }}
+          {{ field.errors }}
+          {% if field.name == "password1" %}
+            <p class="auth-help">Kamida 8 belgili, shaxsiy ma’lumotlaringizga o‘xshamaydigan va keng tarqalgan bo‘lmagan parol tanlang.</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+      {{ redirect_field }}
+      <button class="button button-full" type="submit">Hisob yaratish</button>
+      <div class="auth-links">
+        <span>Hisobingiz bormi?</span>
+        <a href="{% url 'account_login' %}">Tizimga kiring</a>
+        <a href="{% url 'account_reset_password' %}">Parolni unutdingizmi?</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

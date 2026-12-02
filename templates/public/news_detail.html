@@ -1,0 +1,17 @@
+{% extends "public/base.html" %}
+{% block title %}{{ post.seo_title }} | EduCenter{% endblock %}
+{% block meta_description %}{{ post.seo_description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.seo_title }}{% endblock %}
+{% block og_description %}{{ post.seo_description }}{% endblock %}
+{% block og_image %}{% with image=post.og_image|default:post.cover_image %}{% if image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ image.url }}">{% endif %}{% endwith %}{% endblock %}
+{% block content %}
+<article class="section"><div class="container article-container">
+  <a class="back-link" href="{% url 'public:news' %}">← Yangiliklarga qaytish</a>
+  <header class="article-header"><p class="eyebrow">{{ post.category.name }} · {{ post.published_at|date:"d F Y" }}</p><h1>{{ post.title }}</h1><p class="article-summary">{{ post.summary }}</p><p class="article-byline">EduCenter · {{ post.view_count }} marta o‘qildi</p></header>
+  {% if post.cover_image %}<img class="article-cover" src="{{ post.cover_image.url }}" alt="{{ post.title }}" fetchpriority="high">{% endif %}
+  <div class="prose article-content">{{ post.content|linebreaks }}</div>
+  {% if post.tags.all %}<div class="tag-list" aria-label="Maqola teglari">{% for tag in post.tags.all %}<span>#{{ tag.name }}</span>{% endfor %}</div>{% endif %}
+</div></article>
+{% if related_posts %}<section class="section section-soft"><div class="container"><div class="section-heading"><div><p class="eyebrow">Yana o‘qing</p><h2>O‘xshash maqolalar</h2></div></div><div class="card-grid news-grid">{% for related in related_posts %}<article class="news-card"><div class="card-body"><span class="card-kicker">{{ related.category.name }} · {{ related.published_at|date:"d.m.Y" }}</span><h3><a href="{% url 'public:news-detail' related.slug %}">{{ related.title }}</a></h3><p>{{ related.summary }}</p><a class="text-link" href="{% url 'public:news-detail' related.slug %}">Batafsil →</a></div></article>{% endfor %}</div></div></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block title %}O‘quvchilar | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header"><div><p class="eyebrow">O‘quvchilar boshqaruvi</p><h1>O‘quvchilar</h1><p>Arizalar, hisoblar va guruhlar.</p></div></header>
+  <section class="admin-section">
+    {% include "dashboard/modules/_toolbar.html" with create_url="/panel/students/create/" %}
+    {% if objects %}<div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>O‘quvchi</th><th>Email</th><th>O‘quvchi kodi</th><th>Ariza holati</th><th></th></tr></thead><tbody>{% for profile in objects %}<tr><td><strong>{{ profile.user.full_name|default:"Kiritilmagan" }}</strong></td><td>{{ profile.user.email }}</td><td>{{ profile.student_code|default:"—" }}</td><td><span class="panel-badge">{{ profile.get_application_status_display }}</span></td><td><a class="panel-row-link" href="{% url 'panel:student-detail' profile.pk %}">Ochish →</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="admin-empty">O‘quvchilar topilmadi.</p>{% endif %}
+    {% include "dashboard/modules/_pagination.html" %}
+  </section>
+</div>
+{% endblock %}

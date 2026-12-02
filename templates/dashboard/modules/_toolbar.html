@@ -1,0 +1,13 @@
+<div class="panel-toolbar">
+  <form method="get" class="panel-search">
+    <label class="sr-only" for="panel-search">Izlash</label>
+    <input id="panel-search" type="search" name="q" value="{{ request.GET.q }}" placeholder="Izlash...">
+    {% if request.GET.status %}
+      <input type="hidden" name="status" value="{{ request.GET.status }}">
+    {% endif %}
+    <button type="submit">Izlash</button>
+  </form>
+  {% if create_url %}
+    <a class="button panel-create" href="{{ create_url }}">Yangi qo‘shish</a>
+  {% endif %}
+</div>

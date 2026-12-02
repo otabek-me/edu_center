@@ -1,0 +1,7 @@
+{% extends "public/base.html" %}
+{% block title %}Markaz haqida | EduCenter{% endblock %}
+{% block meta_description %}EduCenter o‘quv markazi va ta’limga bo‘lgan yondashuvimiz haqida.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Biz haqimizda</p><h1>O‘rganish va <span class="text-gradient">rivojlanish</span> uchun makon</h1><p>Har bir insonning bilim olish yo‘li o‘ziga xos. Biz shu yo‘lda kerakli muhit va yordamni taqdim etishga intilamiz.</p></div></section>
+<section class="section"><div class="container prose page-prose"><h2>Maqsadimiz</h2><p>EduCenter’da ta’limni aniq maqsad, izchil mashg‘ulot va o‘zaro hurmatga asoslangan muhit bilan tashkil etamiz. Kurslar va o‘quv jarayoni haqidagi yangilangan ma’lumotlarni ushbu saytdan kuzatishingiz mumkin.</p><h2>Yondashuvimiz</h2><p>O‘quvchi ehtiyojini tinglash, o‘qish jarayonini tushunarli qilish va rivojlanish uchun muntazam qayta aloqa berish — kundalik ishimizning muhim qismidir.</p><a class="button" href="{% url 'public:courses' %}">Kurslarni ko‘rish</a></div></section>
+{% endblock %}

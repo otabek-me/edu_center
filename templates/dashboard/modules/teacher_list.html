@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block title %}O‘qituvchilar | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header"><div><p class="eyebrow">Pedagogik boshqaruv</p><h1>O‘qituvchilar</h1><p>Faol o‘qituvchi profillari va mutaxassisliklar.</p></div></header>
+  <section class="admin-section">
+    {% include "dashboard/modules/_toolbar.html" with create_url="/panel/teachers/create/" %}
+    {% if objects %}<div class="panel-card-grid">{% for teacher in objects %}<article class="module-card teacher-module-card"><span class="admin-avatar">{{ teacher.user.full_name|default:teacher.user.email|slice:":1"|upper }}</span><h3>{{ teacher.user.full_name|default:teacher.user.email }}</h3><p>{{ teacher.specialization }}</p><small>{{ teacher.experience_years }} yil tajriba · {% if teacher.is_active %}Faol{% else %}Faolsiz{% endif %}</small></article>{% endfor %}</div>{% else %}<p class="admin-empty">O‘qituvchi profillari topilmadi.</p>{% endif %}
+    {% include "dashboard/modules/_pagination.html" %}
+  </section>
+</div>
+{% endblock %}

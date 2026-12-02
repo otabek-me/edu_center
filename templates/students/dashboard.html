@@ -1,0 +1,158 @@
+{% extends "dashboard/base.html" %}
+{% block title %}O‘quvchi paneli | EduCenter{% endblock %}
+{% block meta_description %}Kurslar, testlar, musobaqalar va o‘quvchi hisobingizni boshqaring.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">EduCenter · O‘quvchi kabineti</p>
+    <h1>Xush kelibsiz, {{ request.user.full_name|default:request.user.email }}</h1>
+    <p>Ariza holati: <strong>{{ profile.get_application_status_display }}</strong>
+      {% if profile.student_code %} · O‘quvchi kodi: <strong>{{ profile.student_code }}</strong>{% endif %}
+    </p>
+    <div class="hero-actions">
+      <a class="button" href="{% url 'notifications:inbox' %}">Bildirishnomalar{% if unread_notifications %} ({{ unread_notifications }}){% endif %}</a>
+      <a class="button button-outline" href="{% url 'accounts:profile' %}">Profil sozlamalari</a>
+    </div>
+  </div>
+</section>
+
+{% if profile.application_status == "pending" %}
+  <section class="section">
+    <div class="container">
+      <div class="message" role="status">
+        Arizangiz markaz tomonidan ko‘rib chiqilmoqda. Tasdiqlangach, guruh va darslaringiz shu yerda ko‘rinadi.
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+<section class="section" aria-labelledby="notifications-title">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">Yangiliklar</p><h2 id="notifications-title">Bildirishnomalar</h2></div>
+      <a class="text-link" href="{% url 'notifications:inbox' %}">Barchasini ko‘rish →</a>
+    </div>
+    {% if notifications %}
+      <div class="card-grid">
+        {% for notification in notifications %}
+          <article class="course-card"><div class="card-body">
+            <h3>{{ notification.title }}</h3>
+            <p>{{ notification.message }}</p>
+          </div></article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>Hozircha bildirishnomalar yo‘q.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-soft" aria-labelledby="rewards-title">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">Natijalar</p><h2 id="rewards-title">Ballar va yutuqlar</h2></div>
+      <a class="text-link" href="{% url 'rankings:leaderboard' %}">Umumiy reyting →</a>
+    </div>
+    <div class="card-grid">
+      <article class="course-card"><div class="card-body">
+        <span class="card-kicker">Jami ball</span><strong>{{ points|floatformat:2 }}</strong>
+      </div></article>
+      <article class="course-card"><div class="card-body">
+        <h3>Nishonlar</h3>
+        {% if badges %}
+          <ul>{% for award in badges %}<li><strong>{{ award.badge.name }}</strong>{% if award.reason %} — {{ award.reason }}{% endif %}</li>{% endfor %}</ul>
+        {% else %}
+          <p>Hozircha nishonlar berilmagan.</p>
+        {% endif %}
+      </div></article>
+      <article class="course-card"><div class="card-body">
+        <h3>Sertifikatlar</h3>
+        {% if certificates %}
+          <ul>{% for certificate in certificates %}
+            <li><a href="{% url 'rankings:certificate' certificate.verification_code %}">{{ certificate.competition_result.registration.competition.title }}</a></li>
+          {% endfor %}</ul>
+        {% else %}
+          <p>Hozircha sertifikatlar yo‘q.</p>
+        {% endif %}
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="courses-title">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Ta’lim</p><h2 id="courses-title">Kurs va guruhlar</h2></div></div>
+    {% if enrollments %}
+      <div class="card-grid">
+        {% for enrollment in enrollments %}
+          <article class="course-card"><div class="card-body">
+            <h3>{{ enrollment.course.name }}</h3>
+            <p>Guruh: {{ enrollment.group.name }}</p>
+            <p>O‘qituvchi: {{ enrollment.group.teacher.user.full_name|default:enrollment.group.teacher.user.email }}</p>
+            <p>Holat: {{ enrollment.get_status_display }} · To‘lov: {{ enrollment.get_payment_status_display }}</p>
+            <p>{{ enrollment.group.start_date|date:"d.m.Y" }} — {{ enrollment.group.end_date|date:"d.m.Y" }}</p>
+          </div></article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>Hozircha kurs yoki guruh biriktirilmagan.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-soft" aria-labelledby="quizzes-title">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Amaliyot</p><h2 id="quizzes-title">Testlar</h2></div></div>
+    {% if quizzes %}
+      <div class="card-grid">
+        {% for quiz in quizzes %}
+          <article class="course-card"><div class="card-body">
+            <h3>{{ quiz.title }}</h3>
+            <p>{{ quiz.description|default:"Bilimingizni sinab ko‘ring." }}</p>
+            <a class="text-link" href="{% url 'quizzes:take' quiz.pk %}">Testni ochish →</a>
+          </div></article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>Siz uchun ochiq testlar hozircha yo‘q.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="competitions-title">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">Bellashuvlar</p><h2 id="competitions-title">Musobaqalar</h2></div>
+      <a class="text-link" href="{% url 'competitions:list' %}">Barcha musobaqalar →</a>
+    </div>
+    {% if competitions %}
+      <div class="card-grid">
+        {% for competition in competitions %}
+          <article class="course-card"><div class="card-body">
+            <h3>{{ competition.title }}</h3>
+            <p>{{ competition.starts_at|date:"d.m.Y H:i" }} — {{ competition.ends_at|date:"d.m.Y H:i" }}</p>
+            <a class="text-link" href="{% url 'competitions:detail' competition.slug %}">Musobaqani ko‘rish →</a>
+          </div></article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>Siz ro‘yxatdan o‘tgan musobaqalar hozircha yo‘q.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-soft" aria-labelledby="attendance-title">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Davomat</p><h2 id="attendance-title">Oxirgi mashg‘ulotlar</h2></div></div>
+    {% if attendance %}
+      <ul class="attendance-list">
+        {% for record in attendance %}
+          <li><span>{{ record.lesson.topic }}</span><span>{{ record.lesson.starts_at|date:"d.m.Y H:i" }}</span><strong>{{ record.get_status_display }}</strong></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state"><p>Davomat yozuvlari hali mavjud emas.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "../../static/public.css";
+
+@source "../../templates";

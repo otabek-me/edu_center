@@ -1,0 +1,17 @@
+{% extends "public/base.html" %}
+{% block title %}Ustozlar | EduCenter{% endblock %}
+{% block meta_description %}EduCenter o‘quv markazi o‘qituvchilari, mutaxassisligi va tajribasi bilan tanishing.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Tajribali mutaxassislar</p><h1>Bilim ulashadigan <span class="text-gradient">ustozlar</span></h1><p>Har bir o‘quvchining maqsadiga hamroh bo‘ladigan jamoa.</p></div></section>
+<section class="section"><div class="container teacher-grid teacher-grid-large">
+  {% for teacher in teachers %}
+    <article class="teacher-profile">
+      <div class="teacher-avatar teacher-avatar-large">{{ teacher.user.full_name|default:teacher.user.email|slice:":1"|upper }}</div>
+      <div><p class="card-kicker">Ustoz</p><h2>{{ teacher.user.full_name|default:teacher.user.email }}</h2><p class="teacher-specialty">{{ teacher.specialization }}</p>
+      <p class="teacher-bio">{{ teacher.biography|default:"O‘quvchilar bilan bilim va tajriba ulashadi."|linebreaksbr }}</p><span class="experience-pill">{{ teacher.experience_years }} yillik tajriba</span></div>
+    </article>
+  {% empty %}
+    <div class="empty-state"><span class="empty-icon">✧</span><h2>Ma’lumotlar yangilanmoqda</h2><p>Ustozlarimiz haqida ma’lumot tez orada joylanadi.</p></div>
+  {% endfor %}
+</div></section>
+{% endblock %}

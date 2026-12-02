@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Audit jurnali | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header"><div><p class="eyebrow">Xavfsizlik</p><h1>Audit jurnali</h1><p>Hisobdagi amallar va boshqaruv hodisalari.</p></div></header>
+  <section class="admin-section">
+    {% include "dashboard/modules/_toolbar.html" %}
+    {% if objects %}<div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>Amal</th><th>Kim</th><th>Obyekt</th><th>Sana</th></tr></thead><tbody>{% for event in objects %}<tr><td><strong>{{ event.get_event_type_display }}</strong></td><td>{% if event.actor_id %}{{ event.actor.full_name|default:event.actor.email }}{% elif event.email %}{{ event.email }}{% else %}Tizim{% endif %}</td><td><code>{% if event.target_type %}{{ event.target_type }} {{ event.target_id }}{% else %}—{% endif %}</code></td><td>{{ event.created_at|date:"d.m.Y H:i" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="admin-empty">Audit hodisalari yo‘q.</p>{% endif %}
+    {% include "dashboard/modules/_pagination.html" %}
+  </section>
+</div>
+{% endblock %}

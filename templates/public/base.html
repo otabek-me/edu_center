@@ -1,0 +1,104 @@
+{% load static %}
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>{% block title %}EduCenter — bilim va yangi imkoniyatlar{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}EduCenter o‘quv markazida tajribali ustozlar bilan bilim va ko‘nikmalaringizni rivojlantiring.{% endblock %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}EduCenter — bilim va yangi imkoniyatlar{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Kurslar, tajribali o‘qituvchilar va o‘quvchilar uchun imkoniyatlar.{% endblock %}">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% block og_image %}{% endblock %}
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Asosiy mazmunga o‘tish</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'public:home' %}" aria-label="EduCenter bosh sahifasi">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Edu<span class="brand-accent">Center</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Menyu
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Asosiy navigatsiya">
+        <a href="{% url 'public:courses' %}">Kurslar</a>
+        <a href="{% url 'public:teachers' %}">Ustozlar</a>
+        <a href="{% url 'public:news' %}">Yangiliklar</a>
+        <a href="{% url 'competitions:list' %}">Musobaqalar</a>
+        <a href="{% url 'rankings:leaderboard' %}">Reyting</a>
+        <a href="{% url 'public:about' %}">Markaz haqida</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Rang mavzusini almashtirish" title="Mavzuni almashtirish">◐</button>
+        {% if request.user.is_authenticated %}
+          <a class="button button-small button-outline" href="{% url 'notifications:inbox' %}">Bildirishnomalar</a>
+          {% if request.user.role == "student" %}
+            <a class="button button-small button-outline" href="{% url 'students:dashboard' %}">Kabinet</a>
+          {% else %}
+            <a class="button button-small button-outline" href="{% url 'dashboard:home' %}">Panel</a>
+          {% endif %}
+          <a class="button button-small button-outline account-profile-link" href="{% url 'accounts:profile' %}">Profil</a>
+        {% else %}
+          <a class="button button-small button-outline" href="{% url 'account_login' %}">Kirish</a>
+          <a class="button button-small" href="{% url 'account_signup' %}">Ro‘yxatdan o‘tish</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% if messages %}
+      <div class="container messages" aria-live="polite">
+        {% for message in messages %}
+          <p class="message message-{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="{% url 'public:home' %}" itemprop="url" itemscope itemtype="https://schema.org/EducationalOrganization">
+          <span class="brand-mark" aria-hidden="true">E</span><span itemprop="name">Edu<span class="brand-accent">Center</span></span>
+        </a>
+        <p>Bilim — kelajak sari ishonchli qadam.</p>
+      </div>
+      <div>
+        <h2>Bo‘limlar</h2>
+        <a href="{% url 'public:courses' %}">Kurslar</a>
+        <a href="{% url 'public:teachers' %}">Ustozlar</a>
+        <a href="{% url 'public:news' %}">Yangiliklar</a>
+        <a href="{% url 'competitions:list' %}">Musobaqalar</a>
+        <a href="{% url 'rankings:leaderboard' %}">Reyting</a>
+      </div>
+      <div>
+        <h2>Ma’lumot</h2>
+        <a href="{% url 'public:about' %}">Markaz haqida</a>
+        <a href="{% url 'public:faq' %}">Ko‘p so‘raladigan savollar</a>
+        <a href="{% url 'public:contact' %}">Bog‘lanish</a>
+      </div>
+      <div>
+        <h2>Huquqiy</h2>
+        <a href="{% url 'public:privacy' %}">Maxfiylik siyosati</a>
+        <a href="{% url 'public:terms' %}">Foydalanish shartlari</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {% now "Y" %} EduCenter. Barcha huquqlar himoyalangan.</span>
+      <a href="{% url 'public:sitemap' %}">Sahifalar xaritasi</a>
+    </div>
+  </footer>
+  <script src="{% static 'site.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "public/base.html" %}
+{% load allauth account %}
+{% block title %}Emailni tasdiqlash | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Hisobni tasdiqlash</p>
+    <h1>Email manzilingizni <span class="text-gradient">tasdiqlang</span></h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container auth-container">
+    <div class="contact-form auth-form">
+      {% if confirmation and can_confirm %}
+        <p>{{ confirmation.email_address.email }} manzili hisobingizga tegishli ekanini tasdiqlang.</p>
+        <form method="post" action="{% url 'account_confirm_email' confirmation.key %}">
+          {% csrf_token %}
+          {{ redirect_field }}
+          <button class="button button-full" type="submit">Emailni tasdiqlash</button>
+        </form>
+      {% elif confirmation %}
+        <p class="form-errors" role="alert">Bu email manzili boshqa hisob bilan tasdiqlangan.</p>
+        <a class="button button-full" href="{% url 'account_login' %}">Kirish</a>
+      {% else %}
+        <p class="form-errors" role="alert">Tasdiqlash havolasi yaroqsiz yoki muddati tugagan.</p>
+        <a class="button button-full" href="{% url 'account_login' %}">Kirish</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

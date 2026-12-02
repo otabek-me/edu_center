@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Kurslar | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header"><div><p class="eyebrow">Ta’lim boshqaruvi</p><h1>Kurslar</h1><p>O‘quv markazining kurslar katalogi.</p></div></header>
+  <section class="admin-section">
+    <div class="panel-toolbar"><form method="get" class="panel-search"><label class="sr-only" for="course-search">Kurslarni izlash</label><input id="course-search" type="search" name="q" value="{{ request.GET.q }}" placeholder="Kurslarni izlash..."><button type="submit">Izlash</button></form><div class="panel-toolbar-actions"><a class="button button-outline" href="{% url 'panel:category-create' %}">Kategoriya qo‘shish</a><a class="button" href="{% url 'panel:course-create' %}">Kurs yaratish</a></div></div>
+    {% if objects %}
+      <div class="panel-table-wrap"><table class="panel-table">
+        <thead><tr><th>Kurs</th><th>Kategoriya</th><th>Nashr holati</th><th>Davomiylik</th><th>Narx</th><th></th></tr></thead>
+        <tbody>
+          {% for course in objects %}
+            <tr><td><strong>{{ course.name }}</strong><small>{{ course.slug }}</small></td><td>{{ course.category.name }}</td><td><span class="panel-badge panel-badge-{{ course.status }}">{{ course.get_status_display }}</span></td><td>{{ course.duration_weeks }} hafta</td><td>{{ course.price }} UZS</td><td><a class="panel-row-link" href="{% url 'panel:course-detail' course.pk %}">Ochish →</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% else %}<p class="admin-empty">Kurslar topilmadi.</p>{% endif %}
+    {% include "dashboard/modules/_pagination.html" %}
+  </section>
+</div>
+{% endblock %}

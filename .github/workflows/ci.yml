@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SECRET_KEY: ci-only-secret-key-with-adequate-length
+      DJANGO_SETTINGS_MODULE: config.settings.test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build CSS
+        run: npm run build:css
+      - name: Validate Docker Compose
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker run --rm -v "$PWD/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginx:stable-alpine nginx -t
+      - name: Lint and format
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Django checks and tests
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+          pytest
+      - name: Production security check
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.production
+          DJANGO_SECRET_KEY: ci-deployment-check-secret-key-0123456789-abcdefghijklmno
+          DJANGO_ALLOWED_HOSTS: example.com
+          DJANGO_SITE_URL: https://example.com
+          DJANGO_EMAIL_HOST: smtp.example.com
+          DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/educenter
+          DJANGO_MEDIA_BUCKET: ci-media-bucket
+        run: python manage.py check --deploy
+      - name: Audit dependencies
+        run: pip-audit -r requirements.txt
+      - name: Build application image
+        run: docker build --tag educenter-platform:ci .

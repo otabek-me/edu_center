@@ -1,0 +1,23 @@
+{% extends "public/base.html" %}
+{% load allauth account %}
+{% block title %}Kirish | EduCenter{% endblock %}
+{% block meta_description %}EduCenter shaxsiy kabinetingizga kiring.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Shaxsiy kabinet</p><h1>Tizimga <span class="text-gradient">kiring</span></h1><p>Kurslar, testlar va natijalaringizni davom ettirish uchun hisobingizga kiring.</p></div></section>
+<section class="section"><div class="container auth-container">
+  <form class="contact-form auth-form" method="post" action="{% url 'account_login' %}" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      {% if field.name == "remember" %}
+        <label class="consent-field">{{ field }}<span>{{ field.label }}</span></label>{{ field.errors }}
+      {% else %}
+        <div class="form-field"><label for="{{ field.id_for_label }}">{% if field.name == "login" %}Email manzili{% else %}{{ field.label }}{% endif %}</label>{{ field }}{{ field.errors }}</div>
+      {% endif %}
+    {% endfor %}
+    {{ redirect_field }}
+    <button class="button button-full" type="submit">Kirish</button>
+    <div class="auth-links"><a href="{% url 'account_reset_password' %}">Parolni unutdingizmi?</a><a href="{% url 'account_signup' %}">Hisob yaratish</a></div>
+  </form>
+</div></section>
+{% endblock %}

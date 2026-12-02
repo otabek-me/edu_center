@@ -1,0 +1,16 @@
+{% extends "public/base.html" %}
+{% block title %}Click orqali to‘lov | EduCenter{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Click orqali to‘lov</h1>
+    <p>To‘lovni davom ettirish uchun quyidagi tugmani bosing.</p>
+    <form action="{{ checkout.url }}" method="post">
+      {% for name, value in checkout.fields.items %}
+        <input type="hidden" name="{{ name }}" value="{{ value }}">
+      {% endfor %}
+      <button class="button" type="submit">Click’ga o‘tish</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

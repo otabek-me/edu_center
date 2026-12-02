@@ -1,0 +1,137 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Profil | EduCenter{% endblock %}
+{% block meta_description %}EduCenter hisobingiz va shaxsiy kabinetingizni boshqaring.{% endblock %}
+{% block content %}
+<section class="profile-page">
+  <div class="container">
+    <div class="profile-heading">
+      <div>
+        <p class="eyebrow">Shaxsiy kabinet</p>
+        <h1>Hisobingiz</h1>
+        <p>Profil ma’lumotlari va tizim sozlamalarini boshqarish</p>
+      </div>
+      <span class="status-pill status-{{ request.user.status }}">
+        {{ request.user.get_status_display }}
+      </span>
+    </div>
+
+    <div class="profile-layout">
+      <div class="profile-main">
+        <article class="profile-card profile-identity">
+          <div class="profile-avatar" aria-hidden="true">
+            {% if request.user.avatar %}
+              <img src="{{ request.user.avatar.url }}" alt="">
+            {% else %}
+              {{ request.user.full_name|default:request.user.email|slice:":1"|upper }}
+            {% endif %}
+          </div>
+          <div class="profile-identity-copy">
+            <span class="profile-role">{{ request.user.get_role_display }}</span>
+            <h2>{{ request.user.full_name|default:request.user.email }}</h2>
+            <p>{{ request.user.email }}</p>
+          </div>
+          {% if request.user.phone_verified_at %}
+            <span class="verified-badge" title="Telefon tasdiqlangan">Tasdiqlangan</span>
+          {% endif %}
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-card-header">
+            <div>
+              <p class="eyebrow">Shaxsiy ma’lumotlar</p>
+              <h2>Profil tafsilotlari</h2>
+            </div>
+          </div>
+          <form method="post" class="profile-edit-form">
+            {% csrf_token %}
+            <div class="profile-edit-grid">
+              {% for field in profile_form %}
+                <div class="form-field">
+                  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field }}
+                  {{ field.errors }}
+                </div>
+              {% endfor %}
+            </div>
+            <button class="button" type="submit">Ma’lumotlarni saqlash</button>
+          </form>
+          <dl class="profile-details">
+            <div class="profile-detail">
+              <dt>Elektron pochta</dt>
+              <dd>{{ request.user.email }}</dd>
+            </div>
+            <div class="profile-detail">
+              <dt>Telefon raqami</dt>
+              <dd>{{ request.user.phone_number|default:"Kiritilmagan" }}</dd>
+            </div>
+            <div class="profile-detail">
+              <dt>Rol</dt>
+              <dd>{{ request.user.get_role_display }}</dd>
+            </div>
+            <div class="profile-detail">
+              <dt>Hisob holati</dt>
+              <dd>{{ request.user.get_status_display }}</dd>
+            </div>
+            {% if request.user.birth_date %}
+              <div class="profile-detail">
+                <dt>Tug‘ilgan sana</dt>
+                <dd>{{ request.user.birth_date|date:"d.m.Y" }}</dd>
+              </div>
+            {% endif %}
+            {% if request.user.gender %}
+              <div class="profile-detail">
+                <dt>Jinsi</dt>
+                <dd>{{ request.user.gender }}</dd>
+              </div>
+            {% endif %}
+            {% if request.user.address %}
+              <div class="profile-detail profile-detail-wide">
+                <dt>Manzil</dt>
+                <dd>{{ request.user.address }}</dd>
+              </div>
+            {% endif %}
+          </dl>
+        </article>
+      </div>
+
+      <aside class="profile-sidebar" aria-label="Hisob amallari">
+        <article class="profile-card account-actions">
+          <div class="profile-card-header">
+            <div>
+              <p class="eyebrow">Navigatsiya</p>
+              <h2>Tezkor amallar</h2>
+            </div>
+          </div>
+          {% if request.user.role == "student" %}
+            <a class="profile-action profile-action-primary" href="{% url 'students:dashboard' %}">
+              <span class="profile-action-icon" aria-hidden="true">P</span>
+              <span><strong>O‘quvchi paneli</strong><small>O‘qish jarayoningizni ko‘ring</small></span>
+              <span class="profile-action-arrow" aria-hidden="true">→</span>
+            </a>
+          {% else %}
+            <a class="profile-action profile-action-primary" href="{% url 'dashboard:home' %}">
+              <span class="profile-action-icon" aria-hidden="true">P</span>
+              <span><strong>Boshqaruv paneli</strong><small>Tizim va ishlarni boshqarish</small></span>
+              <span class="profile-action-arrow" aria-hidden="true">→</span>
+            </a>
+          {% endif %}
+          <a class="profile-action" href="{% url 'notifications:inbox' %}">
+            <span class="profile-action-icon" aria-hidden="true">B</span>
+            <span><strong>Bildirishnomalar</strong><small>Yangi xabarlaringiz</small></span>
+            <span class="profile-action-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="profile-action" href="{% url 'account_change_password' %}">
+            <span class="profile-action-icon" aria-hidden="true">X</span>
+            <span><strong>Xavfsizlik</strong><small>Parolni yangilang</small></span>
+            <span class="profile-action-arrow" aria-hidden="true">→</span>
+          </a>
+          <form method="post" action="{% url 'account_logout' %}">
+            {% csrf_token %}
+            <button class="profile-logout" type="submit">Hisobdan chiqish</button>
+          </form>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

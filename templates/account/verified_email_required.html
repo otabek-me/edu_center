@@ -1,0 +1,15 @@
+{% extends "public/base.html" %}
+{% block title %}Emailni tasdiqlash kerak | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Hisob xavfsizligi</p>
+    <h1>Emailni tasdiqlash kerak</h1>
+    <p>Hisobingizdan foydalanish uchun emailingizga yuborilgan tasdiqlash havolasini oching. Xabar topilmasa, spam papkasini tekshiring.</p>
+    <div class="hero-actions">
+      <a class="button" href="{% url 'account_email' %}">Email sozlamalarini ochish</a>
+      <a class="button button-outline" href="{% url 'accounts:profile' %}">Profilga qaytish</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

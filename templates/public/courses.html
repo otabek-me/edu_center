@@ -1,0 +1,20 @@
+{% extends "public/base.html" %}
+{% block title %}Kurslar | EduCenter{% endblock %}
+{% block meta_description %}EduCenter o‘quv markazidagi faol kurslar, davomiyligi va narxlari bilan tanishing.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Ta’lim yo‘nalishlari</p><h1>Bilimingizga mos <span class="text-gradient">kurslar</span></h1><p>Maqsadingizga qarab tanlang va o‘rganishni boshlang.</p></div></section>
+<section class="section"><div class="container">
+  {% if courses %}
+    <div class="card-grid">
+      {% for course in courses %}
+        <article class="course-card">
+          {% if course.image %}<a class="course-image" href="{% url 'public:course-detail' course.slug %}"><img src="{{ course.image.url }}" alt="{{ course.name }}" loading="lazy"></a>{% else %}<div class="course-art course-art-{{ forloop.counter|add:2 }}"><span>{{ course.category.name|slice:":1"|upper }}</span></div>{% endif %}
+          <div class="card-body"><span class="card-kicker">{{ course.category.name }}</span><h2><a href="{% url 'public:course-detail' course.slug %}">{{ course.name }}</a></h2><p>{{ course.description|truncatewords:24|default:"Kurs dasturi va o‘rganish yo‘li bilan tanishing." }}</p><div class="card-meta"><span>{{ course.duration_weeks }} hafta</span><strong>{{ course.price|floatformat:0 }} so‘m</strong></div><a class="button button-outline button-full" href="{% url 'public:course-detail' course.slug %}">Kurs haqida</a></div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><span class="empty-icon">✧</span><h2>Hozircha faol kurslar yo‘q</h2><p>Yangi kurslar e’lon qilinganda shu sahifada ko‘rasiz.</p><a class="button" href="{% url 'public:contact' %}">Maslahat so‘rash</a></div>
+  {% endif %}
+</div></section>
+{% endblock %}

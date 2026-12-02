@@ -1,0 +1,97 @@
+{% extends "public/base.html" %}
+{% block title %}EduCenter — maqsadingizga bilim bilan yeting{% endblock %}
+{% block meta_description %}O‘quv markazimiz kurslari va tajribali ustozlari bilan bilimlaringizni yangi bosqichga olib chiqing.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> O‘rganish uchun yangi manzil</p>
+      <h1>Bilimingizni <span class="text-gradient">imkoniyatga</span> aylantiring.</h1>
+      <p class="hero-description">Maqsadingizga mos kurslar, sizni qo‘llab-quvvatlaydigan ustozlar va natijangizni kuzatib boradigan o‘quv muhiti.</p>
+      <div class="hero-actions">
+        <a class="button" href="{% url 'public:courses' %}">Kurslarni ko‘rish <span aria-hidden="true">→</span></a>
+        <a class="button button-outline" href="{% url 'public:contact' %}">Maslahat olish</a>
+      </div>
+      <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>U</i><i>B</i><i>M</i></span><span>O‘rganish yo‘lingizni bugun boshlang</span></div>
+    </div>
+    <div class="hero-art" aria-label="EduCenter ta’lim muhiti">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-card art-card-main">
+        <span class="art-label">BUGUNGI MAQSAD</span>
+        <div class="art-book" aria-hidden="true"><span>EDU</span><b>+</b></div>
+        <strong>Bilim sari qadam</strong>
+        <span class="art-caption">Har bir dars — yangi imkoniyat</span>
+      </div>
+      <div class="floating-card float-top"><span class="float-icon">✦</span><span><b>Yangi bilim</b><small>Har kuni o‘sish</small></span></div>
+      <div class="floating-card float-bottom"><span class="float-icon float-icon-green">✓</span><span><b>Maqsad sari</b><small>Birgalikda erishamiz</small></span></div>
+      <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✦</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">Ta’lim yo‘nalishlari</p><h2>O‘zingizga mos kursni toping</h2></div>
+      <a class="text-link" href="{% url 'public:courses' %}">Barcha kurslar <span aria-hidden="true">→</span></a>
+    </div>
+    {% if courses %}
+      <div class="card-grid">
+        {% for course in courses %}
+          <article class="course-card">
+            <div class="course-art course-art-{{ forloop.counter }}"><span>{{ course.category.name|slice:":1"|upper }}</span></div>
+            <div class="card-body">
+              <span class="card-kicker">{{ course.category.name }}</span>
+              <h3><a href="{% url 'public:course-detail' course.slug %}">{{ course.name }}</a></h3>
+              <p>{{ course.description|truncatewords:18|default:"Maqsadingizga mos bilim va amaliy ko‘nikmalarni o‘rganing." }}</p>
+              <div class="card-meta"><span>{{ course.duration_weeks }} hafta</span><strong>{{ course.price|floatformat:0 }} so‘m</strong></div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><span class="empty-icon">✧</span><h3>Kurslar tayyorlanmoqda</h3><p>Yangi kurslar haqida ma’lumot tez orada shu yerda paydo bo‘ladi.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container section-heading">
+    <div><p class="eyebrow">Ustozlarimiz</p><h2>Bilimni ulashadigan ustozlar</h2></div>
+    <a class="text-link" href="{% url 'public:teachers' %}">Ustozlar bilan tanishing <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="container teacher-grid">
+    {% for teacher in teachers %}
+      <article class="teacher-card">
+        <div class="teacher-avatar">{{ teacher.user.full_name|default:teacher.user.email|slice:":1"|upper }}</div>
+        <div><h3>{{ teacher.user.full_name|default:teacher.user.email }}</h3><p>{{ teacher.specialization }}</p>
+        <span>{{ teacher.experience_years }} yillik tajriba</span></div>
+      </article>
+    {% empty %}
+      <div class="empty-state"><p>Ustozlar haqidagi ma’lumotlar tez orada qo‘shiladi.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Markazdan xabarlar</p><h2>Yangiliklar va foydali maqolalar</h2></div><a class="text-link" href="{% url 'public:news' %}">Barcha yangiliklar <span aria-hidden="true">→</span></a></div>
+    {% if posts %}
+      <div class="card-grid news-grid">
+        {% for post in posts %}
+          <article class="news-card">
+            {% if post.cover_image %}<a class="news-image" href="{% url 'public:news-detail' post.slug %}"><img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy"></a>{% else %}<a class="news-image news-image-placeholder" href="{% url 'public:news-detail' post.slug %}" aria-label="{{ post.title }}"><span>{{ post.category.name|slice:":1"|upper }}</span></a>{% endif %}
+            <div class="card-body"><span class="card-kicker">{{ post.category.name }} · {{ post.published_at|date:"d.m.Y" }}</span><h3><a href="{% url 'public:news-detail' post.slug %}">{{ post.title }}</a></h3><p>{{ post.summary|truncatewords:20 }}</p><a class="text-link" href="{% url 'public:news-detail' post.slug %}">Batafsil <span aria-hidden="true">→</span></a></div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><span class="empty-icon">✧</span><h3>Yangiliklar tez orada</h3><p>Markazimizdagi yangilik va maqolalarni shu sahifadan kuzatib boring.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-inner"><div><p class="eyebrow eyebrow-light">Keyingi qadam sizniki</p><h2>O‘rganishni bugun boshlang.</h2><p>Kurs tanlash yoki savollaringiz bo‘yicha biz bilan bog‘laning.</p></div><a class="button button-white" href="{% url 'public:contact' %}">Maslahat so‘rash <span aria-hidden="true">→</span></a></div>
+</section>
+{% endblock %}

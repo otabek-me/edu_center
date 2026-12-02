@@ -1,0 +1,40 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Bildirishnomalar | EduCenter{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">EduCenter · Shaxsiy kabinet</p>
+      <h1>Bildirishnomalar</h1>
+      <p>O‘qilmagan bildirishnomalar: <strong>{{ unread_count }}</strong></p>
+      {% if notifications %}
+        <ul>
+          {% for notification in notifications %}
+            <li>
+              <h2>
+                {% if notification.target_url %}
+                  <a href="{{ notification.target_url }}">{{ notification.title }}</a>
+                {% else %}
+                  {{ notification.title }}
+                {% endif %}
+              </h2>
+              <p>{{ notification.message }}</p>
+              <p><time datetime="{{ notification.created_at|date:'c' }}">{{ notification.created_at|date:"d.m.Y H:i" }}</time></p>
+              {% if notification.read_at %}
+                <p>O‘qilgan</p>
+              {% else %}
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="notification_id" value="{{ notification.pk }}">
+                  <button type="submit">O‘qilgan deb belgilash</button>
+                </form>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">Hozircha bildirishnomalar yo‘q.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

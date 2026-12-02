@@ -1,0 +1,7 @@
+{% if is_paginated %}
+  <nav class="panel-pagination" aria-label="Sahifalar">
+    {% if page_obj.has_previous %}<a href="?q={{ request.GET.q }}&status={{ request.GET.status }}&page={{ page_obj.previous_page_number }}">Oldingi</a>{% endif %}
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?q={{ request.GET.q }}&status={{ request.GET.status }}&page={{ page_obj.next_page_number }}">Keyingi</a>{% endif %}
+  </nav>
+{% endif %}

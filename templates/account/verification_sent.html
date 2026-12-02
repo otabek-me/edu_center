@@ -1,0 +1,22 @@
+{% extends "public/base.html" %}
+{% block title %}Emailni tasdiqlang | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Ro‘yxatdan o‘tish</p>
+    <h1>Emailni <span class="text-gradient">tasdiqlang</span></h1>
+    <p>Hisobingizni faollashtirish havolasi email manzilingizga yuborildi. Xabar ko‘rinmasa, spam papkasini tekshiring.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container auth-container">
+    <div class="contact-form auth-form">
+      <p class="auth-help">Tasdiqlashdan so‘ng hisobingizga kirib, o‘quvchi paneliga o‘tasiz.</p>
+      <div class="auth-links">
+        <a href="{% url 'account_login' %}">Kirish sahifasiga qaytish</a>
+        <a href="{% url 'public:contact' %}">Yordam so‘rash</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ group.name }} | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header"><div><p class="eyebrow"><a href="{% url 'panel:groups' %}">Guruhlar</a></p><h1>{{ group.name }}</h1><p>{{ group.course.name }} · {{ group.teacher }}</p></div><a class="button" href="{% url 'panel:group-edit' group.pk %}">Tahrirlash</a></header>
+  <section class="admin-section"><div class="panel-detail-grid"><div><span class="metric-label">Holat</span><strong>{{ group.get_status_display }}</strong></div><div><span class="metric-label">Sig‘im</span><strong>{{ group.capacity }}</strong></div><div><span class="metric-label">Davr</span><strong>{{ group.start_date|date:"d.m.Y" }} — {{ group.end_date|date:"d.m.Y" }}</strong></div></div></section>
+  <section class="admin-section"><div class="admin-section-heading"><h2>O‘quvchilar</h2></div>{% if enrollments %}<div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>O‘quvchi</th><th>Holat</th><th>To‘lov</th><th>Biriktirilgan</th></tr></thead><tbody>{% for enrollment in enrollments %}<tr><td><strong>{{ enrollment.student.user.full_name|default:enrollment.student.user.email }}</strong></td><td>{{ enrollment.get_status_display }}</td><td>{{ enrollment.get_payment_status_display }}</td><td>{{ enrollment.enrolled_at|date:"d.m.Y H:i" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="admin-empty">Guruhda o‘quvchilar yo‘q.</p>{% endif %}</section>
+</div>
+{% endblock %}

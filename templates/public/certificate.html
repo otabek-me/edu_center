@@ -1,0 +1,22 @@
+{% extends "public/base.html" %}
+
+{% block title %}Sertifikatni tekshirish | EduCenter{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">EduCenter · Sertifikat</p>
+      <h1>Sertifikat tasdiqlandi</h1>
+      <p>Ushbu sertifikat EduCenter tizimida haqiqiy deb topildi.</p>
+      <dl>
+        <dt>Ishtirokchi</dt>
+        <dd>{{ certificate.competition_result.registration.student.user.full_name|default:certificate.competition_result.registration.student.student_code }}</dd>
+        <dt>Musobaqa</dt>
+        <dd>{{ certificate.competition_result.registration.competition.title }}</dd>
+        <dt>Berilgan sana</dt>
+        <dd>{{ certificate.issued_at|date:"d.m.Y" }}</dd>
+        <dt>Tekshirish kodi</dt>
+        <dd>{{ certificate.verification_code }}</dd>
+      </dl>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,4 @@
+question,correct,points,explanation,option_a,option_b,option_c,option_d
+HTML orqali sahifa yaratish uchun teg qaysi?,B,1,HTML - markup tilidir.,<script>,<html>,<css>,<js>
+CSS da rang o‘zgartirish uchun xususiyat qaysi?,C,1,color matn rangini o‘zgartiradi.,font-size,margin,color,background
+Python da ro‘yxat yaratish uchun qaysi operator?,A,1,[1, 2, 3] ro‘yxatdir.,list,array,vector,set

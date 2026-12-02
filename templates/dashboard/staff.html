@@ -1,0 +1,134 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Boshqaruv paneli | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header">
+    <div>
+      <p class="eyebrow">EduCenter · Markaz boshqaruvi</p>
+      <h1>Boshqaruv paneli</h1>
+      <p>{{ request.user.full_name|default:request.user.email }} · Bugungi ishlar va tizim holati</p>
+    </div>
+  </header>
+
+  <section class="admin-section" aria-labelledby="quick-actions-title">
+    <div class="admin-section-heading"><div><p class="eyebrow">Tezkor amallar</p><h2 id="quick-actions-title">Yangi yozuv qo‘shish</h2></div></div>
+    <div class="quick-action-grid">
+      {% if request.user.is_superuser %}
+        <a class="quick-action" href="{% url 'panel:admin-create' %}"><span aria-hidden="true">A</span><strong>Admin qo‘shish</strong><small>Faqat superadmin</small></a>
+      {% endif %}
+      <a class="quick-action" href="{% url 'panel:student-create' %}"><span aria-hidden="true">O</span><strong>O‘quvchi qabul qilish</strong><small>Hisob va profil yaratish</small></a>
+      <a class="quick-action" href="{% url 'panel:course-create' %}"><span aria-hidden="true">K</span><strong>Kurs yaratish</strong><small>Kurs ma’lumotlarini qo‘shish</small></a>
+      <a class="quick-action" href="{% url 'panel:group-create' %}"><span aria-hidden="true">G</span><strong>Guruh yaratish</strong><small>Kurs va o‘qituvchi biriktirish</small></a>
+      <a class="quick-action" href="{% url 'panel:teacher-create' %}"><span aria-hidden="true">T</span><strong>O‘qituvchi qo‘shish</strong><small>O‘qituvchi profilini yaratish</small></a>
+    </div>
+  </section>
+
+  <section class="admin-section" aria-labelledby="overview-title">
+    <div class="admin-section-heading">
+      <div>
+        <p class="eyebrow">Umumiy ko‘rinish</p>
+        <h2 id="overview-title">Operatsion ma’lumotlar</h2>
+      </div>
+    </div>
+    <div class="metric-grid">
+      {% for metric in metric_cards %}
+        {% if metric.url %}
+          <a class="metric-card" href="{{ metric.url }}">
+        {% else %}
+          <article class="metric-card">
+        {% endif %}
+            <span class="metric-label">{{ metric.label }}</span>
+            <strong>{{ metric.value }}</strong>
+            {% if metric.url %}<span class="metric-link">Ro‘yxatni ochish <span aria-hidden="true">→</span></span>{% endif %}
+        {% if metric.url %}
+          </a>
+        {% else %}
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="admin-content-grid">
+    <section class="admin-section" aria-labelledby="review-title">
+      <div class="admin-section-heading">
+        <div><p class="eyebrow">Nazorat</p><h2 id="review-title">Arizalar va importlar</h2></div>
+      </div>
+      <div class="admin-list-grid">
+        <article class="admin-panel">
+          <h3>O‘quvchi arizalari</h3>
+          {% for profile in pending_applications %}
+            <div class="admin-list-item">
+              <span class="admin-list-avatar" aria-hidden="true">{{ profile.user.full_name|default:profile.user.email|slice:":1"|upper }}</span>
+              <div><strong>{{ profile.user.full_name|default:profile.user.email }}</strong><small>{{ profile.created_at|date:"d.m.Y H:i" }}</small></div>
+            </div>
+          {% empty %}
+            <p class="admin-empty">Kutilayotgan arizalar yo‘q.</p>
+          {% endfor %}
+          {% if admin_navigation %}
+            <a class="text-link" href="{% url 'panel:students' %}?status=pending">Barcha arizalar →</a>
+          {% endif %}
+        </article>
+        <article class="admin-panel">
+          <h3>Test importlari</h3>
+          {% for quiz_import in review_imports %}
+            <div class="admin-list-item">
+              <span class="admin-list-icon" aria-hidden="true">I</span>
+              <div><strong>{{ quiz_import.original_filename }}</strong><small>{{ quiz_import.quiz.title }}</small></div>
+            </div>
+          {% empty %}
+            <p class="admin-empty">Ko‘rib chiqiladigan importlar yo‘q.</p>
+          {% endfor %}
+          {% if admin_navigation %}
+            <span class="panel-badge">Keyingi bosqich moduli</span>
+          {% endif %}
+        </article>
+      </div>
+    </section>
+
+    <section class="admin-section" aria-labelledby="activity-title">
+      <div class="admin-section-heading">
+        <div><p class="eyebrow">Faollik</p><h2 id="activity-title">So‘nggi hodisalar</h2></div>
+        <a class="text-link" href="{% url 'panel:audit' %}">Audit →</a>
+      </div>
+      {% if recent_activity %}
+        {% for event in recent_activity|slice:":5" %}
+          <div class="admin-list-item">
+            <span class="admin-list-icon" aria-hidden="true">A</span>
+            <div><strong>{{ event.get_event_type_display }}</strong><small>{{ event.actor.full_name|default:"Tizim" }} · {{ event.created_at|date:"d.m.Y H:i" }}</small></div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="admin-empty">Hozircha audit hodisalari yo‘q.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="admin-section" aria-labelledby="schedule-title">
+    <div class="admin-section-heading">
+      <div><p class="eyebrow">Reja</p><h2 id="schedule-title">Yaqin musobaqalar</h2></div>
+      <a class="text-link" href="{% url 'competitions:list' %}">Musobaqalarni ko‘rish →</a>
+    </div>
+    <div class="competition-grid">
+      {% for competition in upcoming_competitions %}
+        <article class="competition-card">
+          <span>{{ competition.starts_at|date:"d.m.Y H:i" }}</span>
+          <h3><a href="{% url 'competitions:detail' competition.slug %}">{{ competition.title }}</a></h3>
+        </article>
+      {% empty %}
+        <p class="admin-empty">Yaqinlashayotgan musobaqalar yo‘q.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="admin-section" aria-labelledby="modules-title">
+    <div class="admin-section-heading"><div><p class="eyebrow">Ish joyi</p><h2 id="modules-title">Boshqaruv bo‘limlari</h2></div></div>
+    <div class="module-grid">
+      <article class="module-card"><h3>O‘quvchilar</h3><a class="text-link" href="{% url 'panel:students' %}">Ro‘yxatni ochish →</a></article>
+      <article class="module-card"><h3>Kurslar</h3><a class="text-link" href="{% url 'panel:courses' %}">Ro‘yxatni ochish →</a></article>
+      <article class="module-card"><h3>Guruhlar</h3><a class="text-link" href="{% url 'panel:groups' %}">Ro‘yxatni ochish →</a></article>
+      <article class="module-card"><h3>O‘qituvchilar</h3><a class="text-link" href="{% url 'panel:teachers' %}">Ro‘yxatni ochish →</a></article>
+    </div>
+  </section>
+</div>
+{% endblock %}

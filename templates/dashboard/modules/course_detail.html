@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ course.name }} | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header">
+    <div><p class="eyebrow"><a href="{% url 'panel:courses' %}">Kurslar</a></p><h1>{{ course.name }}</h1><p>{{ course.category.name }} · {{ course.duration_weeks }} hafta · {{ course.price }} UZS</p></div>
+    <a class="button" href="{% url 'panel:course-edit' course.pk %}">Tahrirlash</a>
+  </header>
+  <section class="admin-section">
+    <div class="panel-detail-grid">
+      <div><span class="metric-label">Holat</span><strong>{{ course.get_status_display }}</strong></div>
+      <div><span class="metric-label">Faollik</span><strong>{% if course.is_active %}Faol{% else %}Faolsiz{% endif %}</strong></div>
+      <div><span class="metric-label">Guruhlar</span><strong>{{ groups|length }}</strong></div>
+    </div>
+    {% if course.description %}<div class="panel-prose"><h2>Tavsif</h2><p>{{ course.description }}</p></div>{% endif %}
+  </section>
+  <section class="admin-section"><div class="admin-section-heading"><h2>Bog‘langan guruhlar</h2></div>
+    {% if groups %}<div class="panel-card-grid">{% for group in groups %}<article class="module-card"><h3><a href="{% url 'panel:group-detail' group.pk %}">{{ group.name }}</a></h3><p>{{ group.teacher }} · {{ group.start_date|date:"d.m.Y" }}</p></article>{% endfor %}</div>{% else %}<p class="admin-empty">Guruhlar hali biriktirilmagan.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

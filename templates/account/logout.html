@@ -1,0 +1,22 @@
+{% extends "public/base.html" %}
+{% load allauth account %}
+{% block title %}Hisobdan chiqish | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Shaxsiy kabinet</p>
+    <h1>Hisobdan chiqish</h1>
+    <p>Haqiqatan ham hisobingizdan chiqmoqchimisiz?</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container auth-container">
+    <form class="contact-form auth-form" method="post" action="{% url 'account_logout' %}">
+      {% csrf_token %}
+      {{ redirect_field }}
+      <button class="button button-full" type="submit">Ha, hisobdan chiqish</button>
+      <div class="auth-links"><a href="{% url 'accounts:profile' %}">Profilga qaytish</a></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

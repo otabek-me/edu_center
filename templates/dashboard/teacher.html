@@ -1,0 +1,92 @@
+{% extends "dashboard/base.html" %}
+{% block title %}O‘qituvchi paneli | EduCenter{% endblock %}
+{% block content %}
+<section class="section section-soft">
+  <div class="container">
+    <p class="eyebrow">EduCenter · O‘qituvchi kabineti</p>
+    <div class="section-heading">
+      <div>
+        <h1>Xush kelibsiz, {{ request.user.full_name|default:request.user.email }}</h1>
+        {% if teacher_profile %}
+          <p>{{ teacher_profile.specialization }} · {{ active_students }} faol o‘quvchi</p>
+        {% else %}
+          <p class="empty-state">Profilingiz hali sozlanmagan. Markaz administratori bilan bog‘laning.</p>
+        {% endif %}
+      </div>
+    </div>
+    {% if teacher_profile %}
+      <div class="card-grid">
+        <article class="course-card">
+          <div class="card-body"><span class="card-kicker">Faol guruhlar</span><strong>{{ groups|length }}</strong></div>
+        </article>
+        <article class="course-card">
+          <div class="card-body"><span class="card-kicker">Yaqin darslar</span><strong>{{ upcoming_lessons|length }}</strong></div>
+        </article>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Ta’lim jarayoni</p><h2>Mening guruhlarim</h2></div></div>
+    {% if groups %}
+      <div class="card-grid">
+        {% for group in groups %}
+          <article class="course-card">
+            <div class="card-body">
+              <span class="card-kicker">{{ group.course.name }} · {{ group.get_status_display }}</span>
+              <h3>{{ group.name }}</h3>
+              <p>{{ group.active_student_count }} faol o‘quvchi</p>
+              <p>{{ group.start_date|date:"d.m.Y" }} — {{ group.end_date|date:"d.m.Y" }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>Sizga hozircha faol guruh biriktirilmagan.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Taqvim</p><h2>Yaqin darslar</h2></div></div>
+    {% if upcoming_lessons %}
+      <div class="card-grid">
+        {% for lesson in upcoming_lessons %}
+          <article class="course-card">
+            <div class="card-body">
+              <span class="card-kicker">{{ lesson.starts_at|date:"d.m.Y H:i" }}</span>
+              <h3>{{ lesson.topic }}</h3>
+              <p>{{ lesson.group.course.name }} · {{ lesson.group.name }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>Yaqin darslar belgilanmagan.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+{% if admin_navigation %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Boshqaruv</p><h2>Ruxsat etilgan bo‘limlar</h2></div></div>
+    <div class="card-grid">
+      {% for app in admin_navigation %}
+        <article class="course-card">
+          <div class="card-body">
+            <h3>{{ app.name }}</h3>
+            {% for model in app.models %}
+              <p><a class="text-link" href="{{ model.url }}">{{ model.name }} →</a></p>
+            {% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

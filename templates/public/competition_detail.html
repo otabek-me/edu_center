@@ -1,0 +1,72 @@
+{% extends "public/base.html" %}
+{% block title %}{{ competition.title }} | EduCenter{% endblock %}
+{% block meta_description %}{{ competition.description|truncatewords:28 }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">{{ competition.category|default:"Bilim musobaqasi" }}</p><h1>{{ competition.title }}</h1><p>{{ competition.description }}</p></div></section>
+<section class="section"><div class="container">
+  <div class="competition-panel">
+    <h2>Musobaqa haqida</h2>
+    <dl>
+      <dt>Test</dt><dd>{{ competition.quiz_version.quiz.title }} · {{ competition.quiz_version.version_number }}-versiya</dd>
+      <dt>Boshlanishi</dt><dd>{{ competition.starts_at|date:"d.m.Y H:i" }}</dd>
+      <dt>Yakunlanishi</dt><dd>{{ competition.ends_at|date:"d.m.Y H:i" }}</dd>
+      <dt>Ro‘yxatdan o‘tish</dt><dd>{{ competition.registration_deadline|date:"d.m.Y H:i" }} gacha</dd>
+      <dt>Qatnashish narxi</dt><dd>{% if competition.entry_fee %}{{ competition.entry_fee }} UZS{% else %}Bepul{% endif %}</dd>
+      <dt>Ishtirokchilar</dt><dd>{{ competition.registered_count }}{% if competition.max_participants %} / {{ competition.max_participants }}{% endif %}</dd>
+      {% if competition.time_limit_seconds %}<dt>Vaqt chegarasi</dt><dd>{{ competition.time_limit_seconds }} soniya</dd>{% endif %}
+      {% if competition.passing_score != None %}<dt>O‘tish bali</dt><dd>{{ competition.passing_score }}</dd>{% endif %}
+    </dl>
+    {% if competition.rules %}<h3>Qoidalar</h3><div>{{ competition.rules|linebreaks }}</div>{% endif %}
+
+    {% if registration and registration.status == "registered" %}
+      <p class="notice">Siz ushbu musobaqaga ro‘yxatdan o‘tgansiz.</p>
+      {% if has_active_attempt or competition.starts_at <= now and competition.ends_at > now %}
+        <a class="button" href="{% url 'competitions:take' competition.pk %}">Musobaqada qatnashish</a>
+      {% elif now < competition.starts_at %}
+        <p>Musobaqa boshlanish vaqti kelganda qatnashish tugmasi paydo bo‘ladi.</p>
+      {% endif %}
+    {% elif registration and registration.status == "pending_payment" and invoice %}
+      <p class="notice">Ro‘yxatdan o‘tish to‘lov tasdig‘ini kutmoqda. Qolgan summa: {{ amount_due }} UZS.</p>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="provider" value="payme">
+        <label for="payme-amount">Payme orqali to‘lov summasi (UZS)</label>
+        <input id="payme-amount" type="number" name="amount" min="0.01" max="{{ amount_due }}" step="0.01" value="{{ amount_due }}" required>
+        <button class="button" type="submit">Payme bilan to‘lash</button>
+      </form>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="provider" value="click">
+        <label for="click-amount">Click orqali to‘lov summasi (UZS)</label>
+        <input id="click-amount" type="number" name="amount" min="0.01" max="{{ amount_due }}" step="0.01" value="{{ amount_due }}" required>
+        <button class="button" type="submit">Click bilan to‘lash</button>
+      </form>
+    {% elif can_register %}
+      <form method="post">
+        {% csrf_token %}
+        <button class="button" type="submit">Musobaqaga yozilish</button>
+      </form>
+    {% elif not request.user.is_authenticated %}
+      <p><a class="button" href="{% url 'account_login' %}?next={{ request.path|urlencode }}">Yozilish uchun tizimga kiring</a></p>
+    {% elif not registration %}
+      <p class="notice">Ro‘yxatdan o‘tish muddati tugagan, joy qolmagan yoki sizda qatnashish uchun kerakli kursga faol yozuv mavjud emas.</p>
+    {% endif %}
+  </div>
+
+  {% if competition.results_published_at and competition.leaderboard_enabled %}
+    <section class="section" aria-labelledby="leaderboard-title">
+      <h2 id="leaderboard-title">Yakuniy reyting</h2>
+      {% if leaderboard %}
+        <div class="competition-table"><table>
+          <thead><tr><th>O‘rin</th><th>O‘quvchi</th><th>Ball</th><th>Vaqt</th><th>Holat</th></tr></thead>
+          <tbody>{% for result in leaderboard %}
+            <tr><td>{{ result.rank }}</td><td>{{ result.registration.student.user.full_name|default:result.registration.student.student_code }}</td><td>{{ result.score }} / {{ result.max_score }}</td><td>{{ result.elapsed_seconds }} soniya</td><td>{% if result.passed %}O‘tdi{% else %}O‘tmadi{% endif %}</td></tr>
+          {% endfor %}</tbody>
+        </table></div>
+      {% else %}
+        <p>Hozircha yakuniy natijalar yo‘q.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+</div></section>
+{% endblock %}

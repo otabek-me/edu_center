@@ -1,0 +1,17 @@
+{% extends "public/base.html" %}
+{% block title %}Maxfiylik siyosati | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Huquqiy ma’lumot</p><h1>Maxfiylik <span class="text-gradient">siyosati</span></h1><p>Saytdan foydalanish va yuborilgan ma’lumotlar haqida.</p></div></section>
+<section class="section"><div class="container prose page-prose">
+  <p>EduCenter ushbu platformada taqdim etilgan shaxsiy ma’lumotlarni o‘quv markazi xizmatlarini ko‘rsatish va so‘rovlarga javob berish maqsadida qayta ishlaydi.</p>
+  <h2>Qanday ma’lumotlar qayta ishlanadi?</h2>
+  <p>Hisob ochishda ism, email va telefon raqami; foydalanuvchi ixtiyoriy kiritgan profil va ota-ona aloqa ma’lumotlari; o‘quvchi uchun kurs, guruh, davomat va natijalar; maslahat so‘rovidagi aloqa ma’lumotlari va xabar olinishi mumkin. Hisob xavfsizligi uchun login va OTP hodisalari, IP manzil va brauzer ma’lumoti ham qayd etilishi mumkin. Parollar xeshlangan holda saqlanadi, OTP kodlari esa xeshlangan va qisqa muddatli bo‘ladi.</p>
+  <h2>Foydalanish maqsadi</h2>
+  <p>Ma’lumotlar hisobni tasdiqlash va himoyalash, arizalarni ko‘rib chiqish, dars va kurslarni tashkil etish, o‘quv natijalarini ko‘rsatish hamda murojaatga javob berish uchun ishlatiladi. Sayt tanlangan rang mavzusini brauzerning mahalliy xotirasida saqlaydi; bu tanlov serverga yuborilmaydi.</p>
+  <h2>Saqlash va ulashish</h2>
+  <p>Ma’lumotlar xizmatni ko‘rsatish, xavfsizlik va amaldagi majburiyatlarni bajarish uchun zarur muddat davomida saqlanadi. Hosting, email yoki SMS kabi infratuzilma provayderlariga faqat xizmatni ko‘rsatish uchun zarur doirada uzatilishi mumkin. Shaxsiy ma’lumotlar reklama maqsadida sotilmaydi.</p>
+  <h2>Sizning tanlovlaringiz</h2>
+  <p>Shaxsiy ma’lumotlaringizni ko‘rish, yangilash yoki qayta ishlash bo‘yicha savol yuborish uchun <a href="{% url 'public:contact' %}">biz bilan bog‘laning</a>. So‘rovni bajarishda shaxsni tasdiqlash talab qilinishi mumkin.</p>
+  <p>Voyaga yetmagan o‘quvchi ro‘yxatdan o‘tish va ma’lumotlarini taqdim etishda ota-onasi yoki qonuniy vakilining roziligini olishi kerak.</p>
+</div></section>
+{% endblock %}

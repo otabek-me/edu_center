@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint.per-file-ignores]
+"**/migrations/*.py" = ["I001", "RUF012"]
+"apps/academics/admin.py" = ["RUF012"]
+"apps/content/admin.py" = ["RUF012"]
+"apps/content/forms.py" = ["RUF012"]

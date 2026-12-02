@@ -1,0 +1,15 @@
+{% extends "public/base.html" %}
+{% block title %}Hisob faol emas | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Hisob holati</p>
+    <h1>Hisobingiz faol emas</h1>
+    <p>Hisobga kirishda muammo bo‘lsa, markaz ma’muriyati bilan bog‘laning.</p>
+    <div class="hero-actions">
+      <a class="button" href="{% url 'public:contact' %}">Bog‘lanish</a>
+      <a class="button button-outline" href="{% url 'public:home' %}">Bosh sahifa</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

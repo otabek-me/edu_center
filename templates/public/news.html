@@ -1,0 +1,32 @@
+{% extends "public/base.html" %}
+{% block title %}Yangiliklar va maqolalar | EduCenter{% endblock %}
+{% block meta_description %}EduCenter o‘quv markazi yangiliklari, ta’limga oid maqolalar va foydali tavsiyalar.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Markaz hayotidan</p><h1>Yangiliklar va <span class="text-gradient">maqolalar</span></h1><p>Ta’lim, o‘quv jarayoni va markaz yangiliklaridan xabardor bo‘ling.</p></div></section>
+<section class="section"><div class="container">
+  <form class="filter-bar" method="get" action="{% url 'public:news' %}">
+    <label class="sr-only" for="news-search">Maqola qidirish</label><input id="news-search" type="search" name="q" value="{{ query }}" placeholder="Yangiliklardan qidirish...">
+    <label class="sr-only" for="news-category">Kategoriya</label><select id="news-category" name="category"><option value="">Barcha kategoriyalar</option>{% for category in categories %}<option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select>
+    <button class="button" type="submit">Qidirish</button>
+  </form>
+  {% if page_obj.object_list %}
+    <div class="card-grid news-grid">
+      {% for post in page_obj %}
+        <article class="news-card">
+          {% if post.cover_image %}<a class="news-image" href="{% url 'public:news-detail' post.slug %}"><img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy"></a>{% else %}<a class="news-image news-image-placeholder" href="{% url 'public:news-detail' post.slug %}" aria-label="{{ post.title }}"><span>{{ post.category.name|slice:":1"|upper }}</span></a>{% endif %}
+          <div class="card-body"><span class="card-kicker">{{ post.category.name }} · {{ post.published_at|date:"d.m.Y" }}</span><h2><a href="{% url 'public:news-detail' post.slug %}">{{ post.title }}</a></h2><p>{{ post.summary|truncatewords:24 }}</p><a class="text-link" href="{% url 'public:news-detail' post.slug %}">Maqolani o‘qish <span aria-hidden="true">→</span></a></div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="pagination" aria-label="Sahifalar">
+        {% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&page={{ page_obj.previous_page_number }}">← Oldingi</a>{% endif %}
+        <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&page={{ page_obj.next_page_number }}">Keyingi →</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty-state"><span class="empty-icon">⌕</span><h2>Maqola topilmadi</h2><p>Boshqa so‘z bilan qidirib ko‘ring yoki barcha kategoriyalarni tanlang.</p><a class="text-link" href="{% url 'public:news' %}">Filtrlarni tozalash</a></div>
+  {% endif %}
+</div></section>
+{% endblock %}

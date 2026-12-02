@@ -1,0 +1,15 @@
+{% extends "public/base.html" %}
+{% block title %}Foydalanish shartlari | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Huquqiy ma’lumot</p><h1>Foydalanish <span class="text-gradient">shartlari</span></h1><p>Platformadan foydalanishning asosiy qoidalari.</p></div></section>
+<section class="section"><div class="container prose page-prose">
+  <h2>Hisob va tasdiqlash</h2>
+  <p>Ro‘yxatdan o‘tishda to‘g‘ri ma’lumot kiriting, email yoki telefon tasdiqlash bosqichlarini bajaring va hisob ma’lumotlarini boshqalarga bermang. O‘quvchi hisobi ariza tasdiqlangandan keyin markaz xizmatlaridan foydalanishi mumkin. Voyaga yetmagan o‘quvchilar ota-onasi yoki qonuniy vakili roziligi bilan qatnashadi.</p>
+  <h2>Platformadan foydalanish</h2>
+  <p>Platformadan qonuniy va ta’lim maqsadida foydalaning. Ruxsatsiz kirish, boshqa foydalanuvchi ma’lumotlarini olish, zararli fayl yuborish yoki platforma ishiga xalaqit berish mumkin emas. O‘quv materiallarini ruxsatsiz tarqatmang.</p>
+  <h2>Kurslar va to‘lovlar</h2>
+  <p>Kurs sahifasida ko‘rsatilgan narx va davomiylik e’lon qilingan paytdagi ma’lumotdir. Guruh jadvali, joylar va yakuniy shartlarni yozilishdan oldin markaz bilan tasdiqlang. Hozircha saytdagi maslahat so‘rovi to‘lov yoki kursga avtomatik yozilish hisoblanmaydi.</p>
+  <h2>Hisobni cheklash</h2>
+  <p>Ushbu qoidalarni buzish yoki hisob xavfsizligiga tahdid tug‘dirish holatlarida kirish vaqtincha cheklanishi mumkin. Qaror yoki hisob holati haqida savol bo‘lsa, <a href="{% url 'public:contact' %}">markazga murojaat qiling</a>.</p>
+</div></section>
+{% endblock %}

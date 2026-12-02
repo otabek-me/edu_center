@@ -1,0 +1,25 @@
+{% extends "public/base.html" %}
+{% block title %}Musobaqalar | EduCenter{% endblock %}
+{% block meta_description %}EduCenter o‘quvchilar uchun bilim musobaqalari va ochiq natijalar.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Bilimingizni sinang</p><h1>O‘quvchilar <span class="text-gradient">musobaqalari</span></h1><p>Ro‘yxatdan o‘ting, belgilangan vaqtda qatnashing va natijalarni kuzating.</p></div></section>
+<section class="section"><div class="container">
+  {% if competitions %}
+    <div class="card-grid">
+      {% for competition in competitions %}
+        <article class="course-card">
+          <div class="card-body">
+            {% if competition.category %}<span class="card-kicker">{{ competition.category }}</span>{% endif %}
+            <h2><a href="{% url 'competitions:detail' competition.slug %}">{{ competition.title }}</a></h2>
+            <p>{{ competition.description|truncatewords:24|default:"Bilimingizni sinab ko‘ring va o‘quvchilar bilan bellashing." }}</p>
+            <div class="card-meta"><span>{{ competition.starts_at|date:"d.m.Y H:i" }}</span><span>{{ competition.registered_count }} ishtirokchi</span></div>
+            <a class="button button-outline button-full" href="{% url 'competitions:detail' competition.slug %}">Batafsil</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><span class="empty-icon">✧</span><h2>Hozircha ochiq musobaqalar yo‘q</h2><p>Yangi musobaqalar e’lon qilinganda shu sahifada ko‘rasiz.</p></div>
+  {% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{% if object %}Guruhni tahrirlash{% else %}Yangi guruh{% endif %} | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header"><div><p class="eyebrow"><a href="{% url 'panel:groups' %}">Guruhlar</a></p><h1>{% if object %}Guruhni tahrirlash{% else %}Yangi guruh{% endif %}</h1></div></header>
+  <section class="admin-section panel-form-section"><form method="post" novalidate>{% csrf_token %}{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}<div class="panel-form-grid">{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}</div><div class="panel-form-actions"><a class="button button-outline" href="{% if object %}{% url 'panel:group-detail' object.pk %}{% else %}{% url 'panel:groups' %}{% endif %}">Bekor qilish</a><button class="button" type="submit">Saqlash</button></div></form></section>
+</div>
+{% endblock %}

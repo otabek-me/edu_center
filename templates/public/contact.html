@@ -1,0 +1,19 @@
+{% extends "public/base.html" %}
+{% block title %}Bog‘lanish va maslahat | EduCenter{% endblock %}
+{% block meta_description %}Kurslar haqida maslahat yoki savolingiz bo‘lsa, EduCenter jamoasiga yozing.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">Biz bilan bog‘laning</p><h1>Keyingi qadamingizni <span class="text-gradient">birga</span> rejalashtiramiz</h1><p>Formani yuboring — jamoamiz siz bilan bog‘lanadi.</p></div></section>
+<section class="section"><div class="container contact-layout">
+  <div class="contact-copy"><h2>Maslahat so‘rovi</h2><p>Qiziqayotgan kurs yoki savolingizni yozing. Email yoki telefon raqamingizdan biri orqali sizga javob beramiz.</p>{% if selected_course %}<p class="selected-course">Tanlangan kurs: <strong>{{ selected_course.name }}</strong></p>{% endif %}<div class="contact-promise"><span>01</span><p>So‘rovingiz jamoamizga yuboriladi</p></div><div class="contact-promise"><span>02</span><p>Siz tanlagan aloqa usuli orqali bog‘lanamiz</p></div><p class="privacy-hint">Ma’lumotlaringiz faqat murojaatingizga javob berish uchun ishlatiladi.</p></div>
+  <form class="contact-form" method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-field"><label for="{{ form.full_name.id_for_label }}">Ism familiya</label>{{ form.full_name }}{{ form.full_name.errors }}</div>
+    <div class="form-field"><label for="{{ form.email.id_for_label }}">Email <span>(ixtiyoriy)</span></label>{{ form.email }}{{ form.email.errors }}</div>
+    <div class="form-field"><label for="{{ form.phone_number.id_for_label }}">Telefon <span>(ixtiyoriy)</span></label>{{ form.phone_number }}{{ form.phone_number.errors }}</div>
+    <div class="form-field"><label for="{{ form.message.id_for_label }}">Xabaringiz</label>{{ form.message }}{{ form.message.errors }}</div>
+    <label class="consent-field">{{ form.privacy_consent }}<span>{{ form.privacy_consent.label }} <a href="{% url 'public:privacy' %}">Maxfiylik siyosati</a></span></label>{{ form.privacy_consent.errors }}
+    <button class="button button-full" type="submit">So‘rovni yuborish <span aria-hidden="true">→</span></button>
+  </form>
+</div></section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "public/base.html" %}
+
+{% block title %}Umumiy reyting | EduCenter{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">EduCenter · Gamifikatsiya</p>
+      <h1>Umumiy reyting</h1>
+      <p>Yakunlangan oddiy testlar va e’lon qilingan musobaqa natijalari uchun berilgan ballar.</p>
+      {% if entries %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>O‘rin</th><th>O‘quvchi kodi</th><th>Ball</th></tr>
+            </thead>
+            <tbody>
+              {% for entry in entries %}
+                <tr>
+                  <td>{{ entry.rank }}</td>
+                  <td>{{ entry.student_code }}</td>
+                  <td>{{ entry.points|floatformat:2 }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty-state">Reyting uchun hali natijalar yo‘q.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

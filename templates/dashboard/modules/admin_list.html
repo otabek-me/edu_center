@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Administratorlar | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header"><div><p class="eyebrow">Superadmin boshqaruvi</p><h1>Administratorlar</h1><p>Admin va superadmin hisoblari.</p></div></header>
+  <section class="admin-section">
+    {% include "dashboard/modules/_toolbar.html" with create_url="/panel/admins/create/" %}
+    {% if objects %}<div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>Administrator</th><th>Email</th><th>Rol</th><th>Holat</th><th>Oxirgi kirish</th><th></th></tr></thead><tbody>{% for admin in objects %}<tr><td><strong>{{ admin.full_name|default:"Kiritilmagan" }}</strong></td><td>{{ admin.email }}</td><td>{{ admin.get_role_display }}</td><td><span class="panel-badge">{% if admin.is_active %}Faol{% else %}Faolsiz{% endif %}</span></td><td>{{ admin.last_login|date:"d.m.Y H:i"|default:"—" }}</td><td><a class="panel-row-link" href="{% url 'panel:admin-detail' admin.pk %}">Ochish →</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="admin-empty">Administratorlar topilmadi.</p>{% endif %}
+    {% include "dashboard/modules/_pagination.html" %}
+  </section>
+</div>
+{% endblock %}

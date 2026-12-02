@@ -1,0 +1,23 @@
+{% extends "public/base.html" %}
+{% block title %}{{ course.name }} | EduCenter{% endblock %}
+{% block meta_description %}{{ course.description|truncatechars:160|default:course.name }} — EduCenter kursi.{% endblock %}
+{% block og_title %}{{ course.name }} | EduCenter{% endblock %}
+{% block og_description %}{{ course.description|truncatechars:160|default:course.name }}{% endblock %}
+{% block og_image %}{% if course.image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ course.image.url }}">{% endif %}{% endblock %}
+{% block content %}
+<section class="section"><div class="container detail-layout">
+  <article class="detail-main">
+    <a class="back-link" href="{% url 'public:courses' %}">← Barcha kurslar</a>
+    <p class="eyebrow">{{ course.category.name }}</p>
+    <h1>{{ course.name }}</h1>
+    {% if course.image %}<img class="detail-cover" src="{{ course.image.url }}" alt="{{ course.name }}">{% endif %}
+    <div class="prose">{{ course.description|linebreaks }}</div>
+  </article>
+  <aside class="detail-aside">
+    <p class="eyebrow">Kurs haqida</p><h2>{{ course.price|floatformat:0 }} <small>so‘m</small></h2>
+    <dl class="facts"><dt>Davomiyligi</dt><dd>{{ course.duration_weeks }} hafta</dd><dt>Yo‘nalish</dt><dd>{{ course.category.name }}</dd></dl>
+    <a class="button button-full" href="{% url 'public:contact' %}?course={{ course.slug }}">Kursga yozilish <span aria-hidden="true">→</span></a>
+    <p class="aside-note">Guruhlar va boshlanish sanasi bo‘yicha sizga maslahat beramiz.</p>
+  </aside>
+</div></section>
+{% endblock %}

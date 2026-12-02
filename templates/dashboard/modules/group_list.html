@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Guruhlar | EduCenter{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <header class="admin-page-header"><div><p class="eyebrow">Ta’lim boshqaruvi</p><h1>Guruhlar</h1><p>O‘quv guruhlari, o‘qituvchilar va davrlar.</p></div></header>
+  <section class="admin-section">
+    {% include "dashboard/modules/_toolbar.html" with create_url="/panel/groups/create/" %}
+    {% if objects %}<div class="panel-table-wrap"><table class="panel-table"><thead><tr><th>Guruh</th><th>Kurs</th><th>O‘qituvchi</th><th>Davr</th><th>Holat</th><th></th></tr></thead><tbody>{% for group in objects %}<tr><td><strong>{{ group.name }}</strong></td><td>{{ group.course.name }}</td><td>{{ group.teacher }}</td><td>{{ group.start_date|date:"d.m.Y" }} — {{ group.end_date|date:"d.m.Y" }}</td><td><span class="panel-badge">{{ group.get_status_display }}</span></td><td><a class="panel-row-link" href="{% url 'panel:group-detail' group.pk %}">Ochish →</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="admin-empty">Guruhlar topilmadi.</p>{% endif %}
+    {% include "dashboard/modules/_pagination.html" %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "public/base.html" %}
+{% block title %}Ro‘yxatdan o‘tish yopiq | EduCenter{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Ro‘yxatdan o‘tish</p>
+    <h1>Ro‘yxatdan o‘tish vaqtincha yopiq</h1>
+    <p>Yangi hisob yaratish hozircha mavjud emas. Yordam uchun markaz bilan bog‘laning.</p>
+    <div class="hero-actions">
+      <a class="button" href="{% url 'public:contact' %}">Bog‘lanish</a>
+      <a class="button button-outline" href="{% url 'account_login' %}">Kirish</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
